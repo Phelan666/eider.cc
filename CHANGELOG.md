@@ -1,0 +1,25 @@
+# Changelog
+
+Record meaningful website and project changes in reverse chronological order. Use ISO dates and distinguish added, changed, fixed and removed items. Git commit history provides the detailed technical record.
+
+## 2026-12-15
+
+### Added
+- Responsive seawatching homepage, with project introduction, field notes, species catalogue, data and watching-location sections.
+- Shared stylesheet and keyboard navigation support.
+- Project README, development roadmap and changelog.
+
+### Changed
+- Replaced the original landing page with the new Eider homepage.
+- Promoted the development branch changes to main; main is now the agreed working branch.
+
+### Preserved
+- Existing custom domain configuration and original photographs.
+- GitHub Pages hosting and repository history.
+
+### Known limitations
+- Field notes, species catalogue and statistics are introductory placeholders; no observation records have been published as part of this update.
+- Contact email address has not been verified.
+- Homepage was positively reviewed by the project owner; formal browser, accessibility and performance testing remains outstanding.
+
+Homepage promotion commit: [32f9104](https://github.com/Phelan666/eider.cc/commit/32f910464c9b17af6732459ffd96d01878f9252f).
