@@ -5,6 +5,7 @@ Record meaningful website and project changes in reverse chronological order. Us
 ## 2026-12-16
 
 ### Added
+- Journal editor location dropdown: Llangelynin, Tonfanau, a provisional Outer Hebrides location and an Other location option. Existing custom locations remain editable; new watches retain the local-date default and native calendar picker.
 - Public field-notes journal with station filtering, effort summary and individual watch reports.
 - Local observation editor: session and conditions fields, repeatable sightings, species suggestions, identification confidence, individual record validation, draft autosave, delete, backup and restore.
 - Versioned JSON dataset and shared validation; no fabricated observations.

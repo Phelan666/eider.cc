@@ -1,6 +1,6 @@
 // Shared record schema for the editor, public journal and future publishing service.
 export const VERSION = 1;
-export const stations = ['Llangelynin', 'Tonfanau'];
+export const stations = ['Llangelynin', 'Tonfanau', 'Outer Hebrides (location to be confirmed)'];
 export const species = ['Red-throated Diver','Great Northern Diver','Black-throated Diver','Diver sp.','Great Crested Grebe','Common Scoter','Velvet Scoter','Red-breasted Merganser','Eider','Cormorant','Shag','Cormorant / Shag','Guillemot','Razorbill','Puffin','Little Auk','Auk sp.','Manx Shearwater','Balearic Shearwater','Shearwater sp.','Fulmar','European Storm Petrel','Storm Petrel sp.','Gannet','Great Skua','Arctic Skua','Skua sp.','Kittiwake','Herring Gull','Lesser Black-backed Gull','Great Black-backed Gull','Black-headed Gull','Gull sp.','Sandwich Tern','Common Tern','Arctic Tern','Common / Arctic Tern','Tern sp.','Curlew','Unidentified seabird','Harbour Porpoise','Bottlenose Dolphin','Grey Seal','Unidentified marine mammal'];
 export const directions = ['North','South','East','West','North-east','North-west','South-east','South-west','Offshore','Inshore','On water / resting','Feeding / milling','Other / unknown'];
 export const confidence = ['Confirmed','Probable','Uncertain'];

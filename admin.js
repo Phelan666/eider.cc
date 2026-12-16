@@ -1,7 +1,9 @@
-import {VERSION,species,directions,confidence,countTypes,categories,duration,newSession,newObservation,validateSession,formatDate} from './journal-data.js';
+import {VERSION,stations,species,directions,confidence,countTypes,categories,duration,newSession,newObservation,validateSession,formatDate} from './journal-data.js';
 const $=id=>document.getElementById(id), form=$('editor');
 const KEY='eider.journal.drafts.v1';
 const sessionFields=['date','station','start','end','windDirection','windStrength','seaState','visibility','tide','weather','equipment','sectors','recordingScope','notes'];
+const stationSelect=form.elements.namedItem('station'), otherStation=form.elements.namedItem('otherStation');
+const OTHER_STATION='__other__';
 const observationFields=['time','category','species','count','countType','direction','confidence','notes'];
 let drafts=[], current=newSession(), storageBlocked=false;
 function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;}
@@ -40,9 +42,21 @@ function updateDuration(){
   const value=duration(current.start,current.end);
   $('duration').textContent='Duration: '+(value?value+' min':'—')+' · Use local time (GMT/BST).';
 }
+function showOtherStation(show){
+  $('other-station-field').hidden=!show;
+  otherStation.disabled=!show;
+  otherStation.required=show;
+}
+function renderStation(){
+  const custom=current.station!==''&&!stations.includes(current.station);
+  stationSelect.value=custom?OTHER_STATION:current.station;
+  otherStation.value=custom?current.station:'';
+  showOtherStation(custom);
+}
 function open(session){
   current=session;
-  for(const key of sessionFields) form.elements.namedItem(key).value=current[key];
+  for(const key of sessionFields)if(key!=='station')form.elements.namedItem(key).value=current[key];
+  renderStation();
   $('form-title').textContent=drafts.some(s=>s.id===current.id)?'Edit seawatch':'New seawatch';
   status(drafts.some(s=>s.id===current.id)?(storageBlocked?'In memory only':'Saved draft'):'Not saved yet');
   $('validation').replaceChildren();renderObservations();updateDuration();renderDrafts();
@@ -74,7 +88,17 @@ function renderObservations(){
   }
 }
 for(const name of species){const option=el('option');option.value=name;$('species-options').append(option);}
-for(const key of sessionFields)form.elements.namedItem(key).addEventListener('input',e=>{current[key]=e.target.value;updateDuration();upsert();$('validation').replaceChildren();});
+for(const name of stations){const option=el('option',name);option.value=name;stationSelect.append(option);}
+const otherOption=el('option','Other location…');otherOption.value=OTHER_STATION;stationSelect.append(otherOption);
+stationSelect.addEventListener('change',()=>{
+  const custom=stationSelect.value===OTHER_STATION;
+  showOtherStation(custom);
+  current.station=custom?otherStation.value:stationSelect.value;
+  upsert();$('validation').replaceChildren();
+  if(custom)otherStation.focus();
+});
+otherStation.addEventListener('input',()=>{current.station=otherStation.value;upsert();$('validation').replaceChildren();});
+for(const key of sessionFields)if(key!=='station')form.elements.namedItem(key).addEventListener('input',e=>{current[key]=e.target.value;updateDuration();upsert();$('validation').replaceChildren();});
 $('new-session').addEventListener('click',()=>{open(newSession());form.elements.namedItem('date').focus();});
 $('add-observation').addEventListener('click',()=>{if(current.observations.length>=1000){message('Maximum 1,000 sightings per session.',true);return;}current.observations.push(newObservation());renderObservations();upsert();$('observations').lastElementChild.querySelector('input').focus();});
 form.addEventListener('submit',e=>{e.preventDefault();const saved=upsert();message(saved?'Draft saved. It has not been published.':'Draft retained in memory; download a backup now.',!saved);});
@@ -98,4 +122,4 @@ $('restore').addEventListener('change',async e=>{
     const incoming=readBackup(JSON.parse(await file.text()));const existing=new Set(drafts.map(s=>s.id));const added=incoming.filter(s=>!existing.has(s.id));drafts.push(...added);const saved=persist();renderDrafts();message(added.length+' drafts restored; '+(incoming.length-added.length)+' existing drafts kept.'+(saved?'':' Browser save failed; export a backup.'),!saved);
   }catch(error){message('Restore failed: '+error.message,true);}
 });
-const initial=drafts[0];if(initial)open(structuredClone(initial));else {renderObservations();updateDuration();renderDrafts();for(const key of sessionFields)form.elements.namedItem(key).value=current[key];}
+const initial=drafts[0];if(initial)open(structuredClone(initial));else {renderObservations();updateDuration();renderDrafts();for(const key of sessionFields)if(key!=='station')form.elements.namedItem(key).value=current[key];renderStation();}

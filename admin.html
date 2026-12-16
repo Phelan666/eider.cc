@@ -26,7 +26,8 @@
 <fieldset><legend>Session details</legend>
 <div class="fields">
 <label>Date <input type="date" name="date" required></label>
-<label>Station <input name="station" list="stations" placeholder="Select or enter a station" maxlength="200" required><datalist id="stations"><option>Llangelynin</option><option>Tonfanau</option></datalist></label>
+<label>Location <select name="station" required><option value="">Choose a location…</option></select></label>
+<label class="wide" id="other-station-field" hidden>Other location <input name="otherStation" placeholder="Enter the observation location" maxlength="200" disabled></label>
 <label>Start time <input type="time" name="start" required></label>
 <label>Finish time <input type="time" name="end" required></label>
 </div>
