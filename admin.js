@@ -1,4 +1,4 @@
-import {VERSION,stations,species,directions,confidence,countTypes,categories,duration,newSession,newObservation,validateSession,formatDate} from './journal-data.js';
+import {VERSION,stations,species,directions,confidence,countTypes,categories,duration,newSession,newObservation,validateSession,formatDate} from './journal-data.js?v=20261216-2';
 const $=id=>document.getElementById(id), form=$('editor');
 const KEY='eider.journal.drafts.v1';
 const sessionFields=['date','station','start','end','windDirection','windStrength','seaState','visibility','tide','weather','equipment','sectors','recordingScope','notes'];
