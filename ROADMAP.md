@@ -1,6 +1,6 @@
 # Eider development roadmap
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 This is a living plan, not a fixed delivery schedule. Priorities may change as field experience grows.
 
@@ -14,10 +14,14 @@ This is a living plan, not a fixed delivery schedule. Priorities may change as f
 
 ## Phase 2 — Field notes (next priority)
 
-- [ ] Agree a consistent observation record: date, location, start/end time, duration, weather, visibility, sea state, wind, species, counts, direction and identification confidence.
-- [ ] Design journal index and individual report layout.
-- [ ] Choose a simple, maintainable structured data format to avoid duplicate entry.
+- [x] Implement a consistent observation record: date, location, start/end time, duration, weather, visibility, sea state, wind, species, counts, direction and identification confidence.
+- [x] Build journal index and individual report layout.
+- [x] Use versioned JSON and one structured record per watch.
+- [x] Build browser-based draft editor, validation, JSON export and backup/restore.
+- [ ] Enable authenticated publishing and editing of published records; preserve Git history and prevent conflicting updates.
 - [ ] Publish first genuine observation report when available.
+
+The editor is in local draft mode; the journal is ready for genuine published records. Final refinement of the record format can follow actual field use.
 
 ## Phase 3 — Species catalogue
 

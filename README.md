@@ -18,6 +18,12 @@ Eider is an independent, long-term seawatching and seabird observation project, 
 | --- | --- |
 | index.html | Homepage |
 | style.css | Responsive site styling |
+| journal.html, journal.js | Public journal and individual watch reports |
+| admin.html, admin.js | Local draft editor and JSON backup/export |
+| journal-data.js | Shared record schema and validation |
+| journal.css | Journal and editor layout |
+| data/observations.json | Published observation dataset (schema version 1) |
+| tests/journal-data.test.mjs | Schema and duration regression tests |
 | CNAME | Existing custom domain configuration |
 | outer_heb_image1.JPG | Existing Hebridean photograph |
 | Peregrine_image1.jpg | Existing bird photograph |
@@ -41,4 +47,18 @@ Never invent sightings, counts, dates or conditions. Distinguish confirmed obser
 
 ## Current status
 
-The homepage is in place. Field notes, species catalogue, location profiles and statistics are planned features, not completed databases. See [ROADMAP.md](ROADMAP.md) and [CHANGELOG.md](CHANGELOG.md).
+The homepage, public field-notes journal and local draft editor are in place. The published dataset is empty until a genuine report is published. Species catalogue, location profiles and statistics remain planned. See [ROADMAP.md](ROADMAP.md) and [CHANGELOG.md](CHANGELOG.md).
+
+## Journal workflow
+
+1. Open [the journal editor](https://eider.cc/admin.html), choose New watch, and transcribe the original field log. Enter watch times in local GMT/BST and distinguish passing birds from resting or feeding groups. Count may be exact, estimated or unknown. A blank sightings list is allowed for a quiet watch; describe the recording scope and limitations in the notes.
+2. Drafts autosave in the current browser, and may be reopened, edited or deleted. Incomplete drafts are allowed; use Check record before exporting. The editor is a public static page, **not** an authenticated admin area. It cannot publish or write to GitHub; drafts are private to that browser profile, not encrypted. Avoid sensitive information on shared devices.
+3. Download all drafts as a JSON backup regularly. Restore adds missing IDs and keeps existing IDs unchanged. Browser storage is not a permanent backup; clearing site data, private browsing, changing browsers or devices can lose drafts. Back up before switching devices.
+4. Export checked record creates a versioned JSON dataset containing one validated session. Do not overwrite the public dataset with an individual export. Future authenticated publishing will merge by session ID, preserve existing records and use Git history. Until then, genuine exports can be reviewed and deliberately merged into the published dataset by the project owner.
+5. A public report is generated automatically from `data/observations.json` after GitHub Pages deploys the updated file. Never place unpublished drafts or sensitive wildlife locations in the public repository.
+
+## Observation data format
+
+The public JSON document is `{"schemaVersion":1,"sessions":[]}`. A session has a stable ID, date, station, start/end (same-day local times; duration calculated), wind direction/strength, sea state, visibility, tide, weather, equipment, scanning sectors, recording scope, field notes and an observations array. Each sighting has optional time, wildlife category, species/group, count (positive integer or null for unknown), count type, direction/behaviour, confidence and notes. Missing conditions are blank, never invented. Repeated resting-bird sightings are distinct from passage counts; do not blindly aggregate. Marine mammals are recorded separately from birds.
+
+Run `node --test tests/journal-data.test.mjs` for schema, date and duration validation tests. Serve the folder via HTTP for local UI testing; do not open module files directly from disk.

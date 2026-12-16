@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {duration,validateDataset,validateSession,newSession,newObservation} from '../journal-data.js';
+const watch=()=>({...newSession(),date:'2026-12-16',station:'Test station',start:'10:00',end:'11:30'});
+const sighting=()=>({...newObservation(),time:'10:15',species:'Auk sp.',count:2,direction:'North',confidence:'Uncertain'});
+test('duration uses same-day local times',()=>{assert.equal(duration('10:00','11:30'),90);assert.equal(duration('23:00','01:00'),null);assert.equal(duration('10:00','10:00'),null);assert.equal(duration('bad','11:30'),null);});
+test('valid quiet watch and uncertain sighting',()=>{const s=watch();assert.deepEqual(validateSession(s),[]);s.observations=[sighting()];assert.deepEqual(validateSession(s),[]);});
+test('unknown count must be null; estimated count positive integer',()=>{const s=watch(),o=sighting();s.observations=[o];o.countType='Unknown';assert.notEqual(validateSession(s).length,0);o.count=null;assert.deepEqual(validateSession(s),[]);o.countType='Estimated';o.count=1.5;assert.notEqual(validateSession(s).length,0);});
+test('invalid time, date, direction, confidence rejected',()=>{const s=watch();s.date='2026-02-30';s.observations=[{...sighting(),time:'09:59',direction:'?',confidence:'?'}];assert.ok(validateSession(s).length>=4);});
+test('duplicate ids and invalid version rejected',()=>{const s=watch();assert.ok(validateDataset({schemaVersion:1,sessions:[s,s]}).length);assert.ok(validateDataset({schemaVersion:2,sessions:[]}).length);assert.deepEqual(validateDataset({schemaVersion:1,sessions:[]}),[]);});

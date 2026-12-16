@@ -2,6 +2,18 @@
 
 Record meaningful website and project changes in reverse chronological order. Use ISO dates and distinguish added, changed, fixed and removed items. Git commit history provides the detailed technical record.
 
+## 2026-12-16
+
+### Added
+- Public field-notes journal with station filtering, effort summary and individual watch reports.
+- Local observation editor: session and conditions fields, repeatable sightings, species suggestions, identification confidence, individual record validation, draft autosave, delete, backup and restore.
+- Versioned JSON dataset and shared validation; no fabricated observations.
+- Homepage links to journal and editor, consistent responsive styling and automated schema tests.
+
+### Known limitations
+- Editor uses local browser storage only; authentication and direct GitHub publishing are intentionally deferred. Back up drafts regularly. The public journal is empty until genuine records are published.
+- Same-day watch times supported; overnight watches would require a schema extension.
+
 ## 2026-12-15
 
 ### Added

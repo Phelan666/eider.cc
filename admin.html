@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#192e35"><meta name="robots" content="noindex,nofollow">
+<title>Journal editor — Eider</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="journal.css">
+<script type="module" src="admin.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap masthead"><a class="brand" href="./" aria-label="Eider home">EIDER<span aria-hidden="true">.</span></a><nav aria-label="Editor navigation"><a href="journal.html">Public journal</a><a href="admin.html" aria-current="page">Journal editor</a></nav></div></header>
+<main id="main">
+<div class="page-intro"><div class="wrap"><p class="eyebrow">Observation administration</p><h1>Journal editor.</h1><p>Transcribe your handwritten field notes into a structured record for each seawatch.</p></div></div>
+<section class="wrap editor-main">
+<div class="notice"><strong>Local draft mode</strong><p>Drafts are saved in this browser only. They are not uploaded or published. Download regular backups; clearing browser data may remove drafts. Secure publishing will be added later.</p></div>
+<div class="editor-layout">
+<aside class="drafts" aria-label="Draft management">
+<div class="draft-heading"><h2>My drafts</h2><button type="button" id="new-session" class="btn">New watch</button></div>
+<div id="draft-list"><p>Loading drafts…</p></div>
+<div class="backup-tools"><h3>Backups</h3><button type="button" id="backup" class="btn secondary">Download all drafts</button><label class="restore-label">Restore from backup <input type="file" id="restore" accept=".json,application/json"></label><p class="small">Restore adds missing drafts and keeps existing ones.</p></div>
+</aside>
+<div class="editor-content">
+<form id="editor" novalidate>
+<div class="form-title"><h2 id="form-title">New seawatch</h2><span class="save-indicator" id="save-status" role="status">Not saved yet</span></div>
+<fieldset><legend>Session details</legend>
+<div class="fields">
+<label>Date <input type="date" name="date" required></label>
+<label>Station <input name="station" list="stations" placeholder="Select or enter a station" maxlength="200" required><datalist id="stations"><option>Llangelynin</option><option>Tonfanau</option></datalist></label>
+<label>Start time <input type="time" name="start" required></label>
+<label>Finish time <input type="time" name="end" required></label>
+</div>
+<p class="small" id="duration">Duration: — · Use local time (GMT/BST).</p>
+</fieldset>
+<fieldset><legend>Conditions &amp; effort</legend>
+<div class="fields">
+<label>Wind direction <select name="windDirection"><option value="">Not recorded</option><option>N</option><option>NE</option><option>E</option><option>SE</option><option>S</option><option>SW</option><option>W</option><option>NW</option><option>Variable</option><option>Calm</option></select></label>
+<label>Wind strength <input name="windStrength" placeholder="e.g. Force 4 or 15 mph" maxlength="5000"></label>
+<label>Sea state <select name="seaState"><option value="">Not recorded</option><option>Calm</option><option>Smooth</option><option>Slight</option><option>Moderate</option><option>Rough</option><option>Very rough</option><option>High or worse</option></select></label>
+<label>Visibility <input name="visibility" placeholder="e.g. Good, 5 km, haze" maxlength="5000"></label>
+<label>Tide <input name="tide" placeholder="e.g. Falling / low tide" maxlength="5000"></label>
+<label>Weather <input name="weather" placeholder="e.g. Overcast, occasional rain" maxlength="5000"></label>
+<label>Equipment <input name="equipment" placeholder="Scope, eyepiece, binoculars" maxlength="5000"></label>
+<label>Scanning sectors <input name="sectors" placeholder="e.g. Nearshore to horizon" maxlength="5000"></label>
+<label class="wide">Recording scope <input name="recordingScope" placeholder="e.g. All seabirds; common gulls not systematically counted" maxlength="5000"></label>
+</div></fieldset>
+<fieldset><legend>Sightings</legend>
+<p class="small">Record each group separately; use behaviour for resting or feeding birds. Leave the list empty if no sightings were recorded.</p>
+<div id="observations"></div>
+<button class="btn secondary" id="add-observation" type="button">+ Add sighting</button>
+<datalist id="species-options"></datalist>
+</fieldset>
+<fieldset><legend>Field notes &amp; identification lessons</legend>
+<label for="notes" class="sr-only">Field notes and identification lessons</label><textarea id="notes" name="notes" rows="6" maxlength="5000" placeholder="What did you observe? Distinguishing features, limitations, questions to review…"></textarea>
+</fieldset>
+<div id="validation" role="status" tabindex="-1"></div>
+<div class="editor-actions">
+<button type="submit" class="btn">Save draft</button>
+<button type="button" class="btn secondary" id="check">Check record</button>
+<button type="button" class="btn secondary" id="export-record">Export checked record</button>
+<button type="button" class="btn danger" id="delete-draft">Delete draft</button>
+</div>
+<p class="small">Export checked record creates a JSON file for future publishing. It does not publish anything.</p>
+</form>
+</div>
+</div></section>
+<noscript><p class="wrap">Enable JavaScript to use the journal editor.</p></noscript>
+</main>
+<footer><div class="wrap"><span>EIDER.CC · An independent personal natural history project</span><a href="journal.html">Public field notes</a></div></footer>
+</body></html>
