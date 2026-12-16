@@ -1,4 +1,4 @@
-import {VERSION,stations,species,directions,confidence,countTypes,categories,duration,newSession,newObservation,validateSession,formatDate} from './journal-data.js?v=20261216-2';
+import {VERSION,stations,tideOptions,weatherOptions,equipmentOptions,sectorOptions,parseSelections,formatSelections,species,directions,confidence,countTypes,categories,duration,newSession,newObservation,validateSession,formatDate} from './journal-data.js?v=20261216-3';
 const $=id=>document.getElementById(id), form=$('editor');
 const KEY='eider.journal.drafts.v1';
 const sessionFields=['date','station','start','end','windDirection','windStrength','seaState','visibility','tide','weather','equipment','sectors','recordingScope','notes'];
@@ -53,10 +53,16 @@ function renderStation(){
   otherStation.value=custom?current.station:'';
   showOtherStation(custom);
 }
+// These controls retain the existing string fields instead of changing the record schema.
+const specialFields=new Set(['station','tide','weather','equipment','sectors']);
+function renderSessionFields(){
+  for(const key of sessionFields)if(!specialFields.has(key))form.elements.namedItem(key).value=current[key];
+  renderStation();
+  for(const control of conditionControls)control.render();
+}
 function open(session){
   current=session;
-  for(const key of sessionFields)if(key!=='station')form.elements.namedItem(key).value=current[key];
-  renderStation();
+  renderSessionFields();
   $('form-title').textContent=drafts.some(s=>s.id===current.id)?'Edit seawatch':'New seawatch';
   status(drafts.some(s=>s.id===current.id)?(storageBlocked?'In memory only':'Saved draft'):'Not saved yet');
   $('validation').replaceChildren();renderObservations();updateDuration();renderDrafts();
@@ -64,6 +70,48 @@ function open(session){
 function field(label,input){const wrapper=el('label',label);wrapper.append(input);return wrapper;}
 function input(type,value,placeholder,max){const field=document.createElement('input');field.type=type;field.value=value??'';if(placeholder)field.placeholder=placeholder;if(max)field.maxLength=max;return field;}
 function select(values,value,placeholder){const s=el('select');if(placeholder){const o=el('option',placeholder);o.value='';s.append(o);}for(const v of values){const o=el('option',v);o.value=v;s.append(o);}s.value=value;return s;}
+function revealOther(key,show){
+  $(key+'-other-field').hidden=!show;
+  $(key+'-other').disabled=!show;
+}
+function saveCondition(key,value,render){
+  if(value.length>5000){render();message('The '+key+' field is too long. Shorten the other details before adding more selections.',true);return;}
+  current[key]=value;upsert();$('validation').replaceChildren();
+}
+function setupConditionSelect(key,options){
+  const control=form.elements.namedItem(key), other=$(key+'-other');
+  for(const value of options){const option=el('option',value);option.value=value;control.append(option);}
+  const customOption=el('option','Other…');customOption.value='__other__';control.append(customOption);
+  function render(){
+    const custom=current[key]!==''&&!options.includes(current[key]);
+    control.value=custom?'__other__':current[key];other.value=custom&&current[key]!=='Other'?current[key]:'';
+    revealOther(key,custom);
+  }
+  function save(){saveCondition(key,control.value==='__other__'?(other.value||'Other'):control.value,render);}
+  control.addEventListener('change',()=>{const custom=control.value==='__other__';revealOther(key,custom);save();if(custom)other.focus();});
+  other.addEventListener('input',save);
+  return {render};
+}
+function setupChecklist(key,options){
+  const list=$(key+'-options'), other=$(key+'-other'), boxes=[];
+  function box(value,label){
+    const control=el('input');control.type='checkbox';control.value=value;
+    const wrapper=el('label',null,'choice-option');wrapper.append(control,el('span',label));list.append(wrapper);
+    return control;
+  }
+  for(const value of options)boxes.push(box(value,value));
+  const custom=box('__other__','Other');
+  function render(){
+    const selection=parseSelections(current[key],options);
+    for(const control of boxes)control.checked=selection.selected.includes(control.value);
+    custom.checked=selection.other;other.value=selection.details;revealOther(key,custom.checked);
+  }
+  function save(){saveCondition(key,formatSelections(boxes.filter(b=>b.checked).map(b=>b.value),custom.checked,other.value),render);}
+  for(const control of boxes)control.addEventListener('change',save);
+  custom.addEventListener('change',()=>{revealOther(key,custom.checked);save();if(custom.checked)other.focus();});
+  other.addEventListener('input',save);
+  return {render};
+}
 function renderObservations(){
   const container=$('observations');container.replaceChildren();
   for(const [index,o] of current.observations.entries()){
@@ -98,7 +146,11 @@ stationSelect.addEventListener('change',()=>{
   if(custom)otherStation.focus();
 });
 otherStation.addEventListener('input',()=>{current.station=otherStation.value;upsert();$('validation').replaceChildren();});
-for(const key of sessionFields)if(key!=='station')form.elements.namedItem(key).addEventListener('input',e=>{current[key]=e.target.value;updateDuration();upsert();$('validation').replaceChildren();});
+const conditionControls=[
+  setupConditionSelect('tide',tideOptions),setupConditionSelect('weather',weatherOptions),
+  setupChecklist('equipment',equipmentOptions),setupChecklist('sectors',sectorOptions)
+];
+for(const key of sessionFields)if(!specialFields.has(key))form.elements.namedItem(key).addEventListener('input',e=>{current[key]=e.target.value;updateDuration();upsert();$('validation').replaceChildren();});
 $('new-session').addEventListener('click',()=>{open(newSession());form.elements.namedItem('date').focus();});
 $('add-observation').addEventListener('click',()=>{if(current.observations.length>=1000){message('Maximum 1,000 sightings per session.',true);return;}current.observations.push(newObservation());renderObservations();upsert();$('observations').lastElementChild.querySelector('input').focus();});
 form.addEventListener('submit',e=>{e.preventDefault();const saved=upsert();message(saved?'Draft saved. It has not been published.':'Draft retained in memory; download a backup now.',!saved);});
@@ -122,4 +174,4 @@ $('restore').addEventListener('change',async e=>{
     const incoming=readBackup(JSON.parse(await file.text()));const existing=new Set(drafts.map(s=>s.id));const added=incoming.filter(s=>!existing.has(s.id));drafts.push(...added);const saved=persist();renderDrafts();message(added.length+' drafts restored; '+(incoming.length-added.length)+' existing drafts kept.'+(saved?'':' Browser save failed; export a backup.'),!saved);
   }catch(error){message('Restore failed: '+error.message,true);}
 });
-const initial=drafts[0];if(initial)open(structuredClone(initial));else {renderObservations();updateDuration();renderDrafts();for(const key of sessionFields)if(key!=='station')form.elements.namedItem(key).value=current[key];renderStation();}
+const initial=drafts[0];if(initial)open(structuredClone(initial));else {renderObservations();updateDuration();renderDrafts();renderSessionFields();}

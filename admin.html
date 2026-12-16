@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#192e35"><meta name="robots" content="noindex,nofollow">
 <title>Journal editor — Eider</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="journal.css">
-<script type="module" src="admin.js?v=20261216-2"></script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="journal.css?v=20261216-3">
+<script type="module" src="admin.js?v=20261216-3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,10 +39,10 @@
 <label>Wind strength <input name="windStrength" placeholder="e.g. Force 4 or 15 mph" maxlength="5000"></label>
 <label>Sea state <select name="seaState"><option value="">Not recorded</option><option>Calm</option><option>Smooth</option><option>Slight</option><option>Moderate</option><option>Rough</option><option>Very rough</option><option>High or worse</option></select></label>
 <label>Visibility <input name="visibility" placeholder="e.g. Good, 5 km, haze" maxlength="5000"></label>
-<label>Tide <input name="tide" placeholder="e.g. Falling / low tide" maxlength="5000"></label>
-<label>Weather <input name="weather" placeholder="e.g. Overcast, occasional rain" maxlength="5000"></label>
-<label>Equipment <input name="equipment" placeholder="Scope, eyepiece, binoculars" maxlength="5000"></label>
-<label>Scanning sectors <input name="sectors" placeholder="e.g. Nearshore to horizon" maxlength="5000"></label>
+<div class="condition-choice"><label>Tide <select name="tide"><option value="">Not recorded</option></select></label><label id="tide-other-field" hidden>Other tide / details <input id="tide-other" maxlength="5000" disabled></label></div>
+<div class="condition-choice"><label>Weather <select name="weather"><option value="">Not recorded</option></select></label><label id="weather-other-field" hidden>Other weather / details <input id="weather-other" maxlength="5000" disabled></label></div>
+<fieldset class="wide choice-group"><legend>Equipment (select all used)</legend><div id="equipment-options" class="choice-options"></div><label id="equipment-other-field" hidden>Other equipment / details <input id="equipment-other" maxlength="5000" disabled></label></fieldset>
+<fieldset class="wide choice-group"><legend>Scanning sectors (select all covered)</legend><div id="sectors-options" class="choice-options"></div><label id="sectors-other-field" hidden>Other sector / details <input id="sectors-other" maxlength="5000" disabled></label></fieldset>
 <label class="wide">Recording scope <input name="recordingScope" placeholder="e.g. All seabirds; common gulls not systematically counted" maxlength="5000"></label>
 </div></fieldset>
 <fieldset><legend>Sightings</legend>

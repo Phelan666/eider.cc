@@ -1,6 +1,26 @@
 // Shared record schema for the editor, public journal and future publishing service.
 export const VERSION = 1;
 export const stations = ['Llangelynin', 'Tonfanau', 'Outer Hebrides (location to be confirmed)'];
+export const tideOptions = ['Low tide','Rising tide (flood)','High tide','Falling tide (ebb)','Changing during watch'];
+export const weatherOptions = ['Clear / sunny','Partly cloudy','Overcast','Drizzle','Light rain','Heavy rain','Showers','Mist / fog','Snow / sleet','Mixed / variable'];
+export const equipmentOptions = ['KOWA TSN-884','KOWA TSN-55','Opticron Aurora BGA VHD 10x42 Binoculars','GPO ED 8x42 Binoculars'];
+export const sectorOptions = ['Nearshore (where visible)','Mid-distance','Far offshore','Horizon'];
+// Keep the version 1 string fields compatible with older reports and backups.
+// Recognise a leading sequence of known selections; retain all remaining text as a custom value.
+export function parseSelections(value, options) {
+  const selected=[];
+  let remainder=value;
+  while(remainder){
+    const match=options.find(o=>remainder===o||remainder.startsWith(o+'; '));
+    if(!match||selected.includes(match))break;
+    selected.push(match);
+    remainder=remainder===match?'':remainder.slice(match.length+2);
+  }
+  return {selected,other:remainder!=='',details:remainder==='Other'?'':remainder.startsWith('Other: ')?remainder.slice(7):remainder};
+}
+export function formatSelections(selected,other,details) {
+  return [...selected,...(other?[details?'Other: '+details:'Other']:[])].join('; ');
+}
 export const species = ['Red-throated Diver','Great Northern Diver','Black-throated Diver','Diver sp.','Great Crested Grebe','Common Scoter','Velvet Scoter','Red-breasted Merganser','Eider','Cormorant','Shag','Cormorant / Shag','Guillemot','Razorbill','Puffin','Little Auk','Auk sp.','Manx Shearwater','Balearic Shearwater','Shearwater sp.','Fulmar','European Storm Petrel','Storm Petrel sp.','Gannet','Great Skua','Arctic Skua','Skua sp.','Kittiwake','Herring Gull','Lesser Black-backed Gull','Great Black-backed Gull','Black-headed Gull','Gull sp.','Sandwich Tern','Common Tern','Arctic Tern','Common / Arctic Tern','Tern sp.','Curlew','Unidentified seabird','Harbour Porpoise','Bottlenose Dolphin','Grey Seal','Unidentified marine mammal'];
 export const directions = ['North','South','East','West','North-east','North-west','South-east','South-west','Offshore','Inshore','On water / resting','Feeding / milling','Other / unknown'];
 export const confidence = ['Confirmed','Probable','Uncertain'];
