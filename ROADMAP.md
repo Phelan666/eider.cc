@@ -1,6 +1,6 @@
 # Eider development roadmap
 
-Last updated: 2026-12-16
+Last updated: 2026-12-25
 
 This is a living plan, not a fixed delivery schedule. Priorities may change as field experience grows.
 
@@ -21,7 +21,7 @@ This is a living plan, not a fixed delivery schedule. Priorities may change as f
 - [ ] Enable authenticated publishing and editing of published records; preserve Git history and prevent conflicting updates.
 - [ ] Publish first genuine observation report when available.
 
-The editor is in local draft mode; the journal is ready for genuine published records. Final refinement of the record format can follow actual field use.
+The public Admin link now directs to the protected Worker. Private archive create/read/update was verified live on 25 December. The integrated direct-entry editor has been implemented locally, with deployment and live end-to-end checks pending. The local drafts page is retained for recovery. Public publishing remains disabled, and photo/video storage is a separate upcoming stage.
 
 ## Phase 3 — Species catalogue
 

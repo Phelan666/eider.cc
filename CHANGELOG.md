@@ -2,6 +2,12 @@
 
 Record meaningful website and project changes in reverse chronological order. Use ISO dates and distinguish added, changed, fixed and removed items. Git commit history provides the detailed technical record.
 
+## 2026-12-25 — Private admin gateway
+
+- Added Admin navigation to the homepage and public journal; the former local editor URL now forwards to the authenticated Worker.
+- Retained the legacy local draft editor at a recovery-only path on the same origin (identical storage key and script). No automatic draft migration.
+- Direct-entry private Worker editor implemented in the separate private repository, pending owner deployment and live verification. Public dataset and publication settings unchanged.
+
 ## 2026-12-16
 
 ### Added

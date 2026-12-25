@@ -5,6 +5,24 @@
 
 This is the technical reference for the website, private observation archive and Cloudflare integration. Read it with [README.md](README.md), [ROADMAP.md](ROADMAP.md) and [CHANGELOG.md](CHANGELOG.md). It describes architecture, not permission to publish field notes.
 
+## Current status — 25 December 2026
+
+The detailed technical review below is retained as the 19 December historical baseline. Since that review, the owner deployed secure archive persistence and confirmed genuine private create, retrieval and editing; both commits were independently verified. The direct-entry private journal implementation is now prepared, awaiting deployment/live verification. Public `admin.html` forwards to the protected journal, and `legacy-editor.html` retains the old browser draft recovery workflow. Private archives, tokens and publication approval remain separate from the public dataset.
+
+```mermaid
+flowchart LR
+    Public["eider.cc · Admin"] --> Access["Cloudflare Access"]
+    Access --> Editor["Protected single-page journal"]
+    Editor --> API["Same-origin Worker API"]
+    API --> Archive["Private GitHub JSON archive"]
+    Public --> Journal["Public field notes"]
+    Archive -. "Future explicit publication review" .-> Journal
+```
+
+Photos and videos are core requirements for the next stage. Binary object storage and public publishing remain unconfigured; the private record schema retains media references. Exact deployment and security details are maintained in the private archive documentation.
+
+## Historical baseline — 19 December 2026
+
 ## 1. Implementation status
 
 | Component | Status at review |
