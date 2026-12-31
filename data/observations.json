@@ -1,1 +1,34 @@
-{"schemaVersion":1,"sessions":[]}
+{
+  "schemaVersion": 1,
+  "sessions": [
+    {
+      "id": "3abac62ba19ff3525d8a9a25984f99f4bbb841124e59cec826316693df41227f",
+      "date": "2026-12-20",
+      "station": "Llangelynin, Cardigan Bay",
+      "start": "12:40",
+      "end": "13:40",
+      "windDirection": "N",
+      "windStrength": "",
+      "seaState": "Rough",
+      "visibility": "",
+      "tide": "",
+      "weather": "Overcast",
+      "equipment": "",
+      "sectors": "",
+      "recordingScope": "Selected sightings",
+      "notes": "Strong northerly winds, reaching gale force at times, appeared to suppress seabird activity during this one-hour watch.",
+      "observations": [
+        {
+          "time": "13:00",
+          "category": "Bird",
+          "species": "Great Black-backed Gull",
+          "count": 2,
+          "countType": "Exact",
+          "direction": "Inshore",
+          "confidence": "Confirmed",
+          "notes": ""
+        }
+      ]
+    }
+  ]
+}
